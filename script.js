@@ -4,7 +4,7 @@ const links=nav?Array.from(nav.querySelectorAll("a")):[];
 const panels=Array.from(document.querySelectorAll(".page-panel"));
 function showPage(name){
   const page=name==="skills"?"about":name;
-  panels.forEach(panel=>panel.classList.toggle("active",panel.dataset.page===page));
+  panels.forEach(panel=>{const visible=panel.dataset.page===page;panel.classList.toggle("active",visible);panel.hidden=!visible;});
   links.forEach(link=>{
     const target=link.dataset.tab||link.getAttribute("href")?.replace("#","");
     link.classList.toggle("active",target===name||(name==="skills"&&target==="skills"));
